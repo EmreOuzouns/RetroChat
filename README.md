@@ -1,3 +1,5 @@
+[English](README.md) | [Türkçe](README.tr.md)
+
 # RetroChat
 
 PIN-based messaging, group chat, voice/video calling, and mini-game application inspired by MSN Messenger and BBM PIN chat. It requires no phone number, email address, or sign-up form.
