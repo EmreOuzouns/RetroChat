@@ -49,6 +49,18 @@ Automatically detects Android, iOS, or desktop—offering one-tap WebAPK PWA ins
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    Client["Web / PWA / Capacitor (Android & iOS)"] -->|"WebSocket (ws) + ECDH/AES-256-GCM"| Server["Node.js Server (server/index.js)"]
+    Client -->|"HTTP Range (/media/upload, /media/:id)"| Server
+    Client <-->|"WebRTC P2P (Audio/Video)"| Peer["Peer Device"]
+    Server -->|"STUN/TURN (/rtc/ice-servers) & Signaling"| Client
+    Server -->|"VAPID Web Push / FCM"| Client
+    Server --> Store["Atomic JSON Store + Offline Queue"]
+```
+
 ## Live App & Direct Downloads
 
 - **24/7 Live Web App & PWA:** [https://retrochat-server-production.up.railway.app](https://retrochat-server-production.up.railway.app)
@@ -60,19 +72,19 @@ Automatically detects Android, iOS, or desktop—offering one-tap WebAPK PWA ins
 
 ## Project Structure
 
-- `server/index.js` — Node.js + WebSocket (`ws`) backend: PIN auth, atomic persistent JSON store, scoped presence, HTTP Range media/file/voice streaming (`/media/upload`, `/media/:id`), E2EE public key relay, group rooms, offline queues, Web Push + Native FCM, dynamic `/rtc/ice-servers`, WebRTC signaling, and static `www/` hosting.
-- `www/index.html` & `www/css/style.css` — Mobile-first glassmorphism UI with Day/Night themes and dynamic color variables.
-- `www/js/app.js` — Core chat UI, settings, themes, emoji picker, media viewer, Spotify OAuth PKCE "Now Playing", and `localStorage` + `IndexedDB` persistence.
-- `www/js/crypto.js` — Web Crypto ECDH P-256 + AES-256-GCM E2EE engine and safety fingerprint generator.
-- `www/js/transport.js` — Real-time WebSocket transport, auto-reconnect, outbox queue, E2EE wire encryption, and HTTP media uploads.
-- `www/js/groups.js` — Multi-user PIN group creation, member management, and group messaging/nudges.
-- `www/js/extras.js` — In-chat search, message pin, edit, forward, and PBKDF2 + AES-256-GCM encrypted backup/restore.
-- `www/js/webrtc.js` — Peer-to-peer WebRTC voice & video calling with dynamic STUN/TURN and bidirectional ICE restart.
-- `www/js/voice.js` — Cross-platform voice note recorder (Opus WebM / MP4 AAC) with HTTP upload.
-- `www/js/games.js` — Real-time multiplayer engine for XOX, Rock-Paper-Scissors, and Connect 4.
-- `www/js/push.js` & `www/sw.js` — PWA Service Worker (`retrochat-v7`), Web Push subscriptions, and App Icon Badge.
-- `www/js/haptics.js`, `www/js/qr.js`, `www/js/native.js` — Hardware haptics, QR scanner/generator, and Capacitor Android/iOS lifecycle bridges.
-- `android/`, `ios/`, `.github/workflows/build-mobile.yml`, `Dockerfile`, `railway.json` — Native Capacitor projects, automated APK/IPA CI builds, and Railway container config.
+- `server/index.js`: Node.js + WebSocket (`ws`) backend: PIN auth, atomic persistent JSON store, scoped presence, HTTP Range media/file/voice streaming (`/media/upload`, `/media/:id`), E2EE public key relay, group rooms, offline queues, Web Push + Native FCM, dynamic `/rtc/ice-servers`, WebRTC signaling, and static `www/` hosting.
+- `www/index.html` & `www/css/style.css`: Mobile-first glassmorphism UI with Day/Night themes and dynamic color variables.
+- `www/js/app.js`: Core chat UI, settings, themes, emoji picker, media viewer, Spotify OAuth PKCE "Now Playing", and `localStorage` + `IndexedDB` persistence.
+- `www/js/crypto.js`: Web Crypto ECDH P-256 + AES-256-GCM E2EE engine and safety fingerprint generator.
+- `www/js/transport.js`: Real-time WebSocket transport, auto-reconnect, outbox queue, E2EE wire encryption, and HTTP media uploads.
+- `www/js/groups.js`: Multi-user PIN group creation, member management, and group messaging/nudges.
+- `www/js/extras.js`: In-chat search, message pin, edit, forward, and PBKDF2 + AES-256-GCM encrypted backup/restore.
+- `www/js/webrtc.js`: Peer-to-peer WebRTC voice & video calling with dynamic STUN/TURN and bidirectional ICE restart.
+- `www/js/voice.js`: Cross-platform voice note recorder (Opus WebM / MP4 AAC) with HTTP upload.
+- `www/js/games.js`: Real-time multiplayer engine for XOX, Rock-Paper-Scissors, and Connect 4.
+- `www/js/push.js` & `www/sw.js`: PWA Service Worker (`retrochat-v7`), Web Push subscriptions, and App Icon Badge.
+- `www/js/haptics.js`, `www/js/qr.js`, `www/js/native.js`: Hardware haptics, QR scanner/generator, and Capacitor Android/iOS lifecycle bridges.
+- `android/`, `ios/`, `.github/workflows/build-mobile.yml`, `Dockerfile`, `railway.json`: Native Capacitor projects, automated APK/IPA CI builds, and Railway container config.
 
 ---
 
