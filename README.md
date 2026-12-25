@@ -60,10 +60,8 @@ flowchart LR
     Server --> Store["Atomic JSON Store + Offline Queue"]
 ```
 
-## Live app and downloads
+## Downloads
 
-- Web app and PWA: [https://retrochat-server-production.up.railway.app](https://retrochat-server-production.up.railway.app)
-- Download page (`/indir`): [https://retrochat-server-production.up.railway.app/indir](https://retrochat-server-production.up.railway.app/indir)
 - Android (`.apk`): [retrochat.apk](https://github.com/EmreOuzouns/RetroChat/releases/latest/download/retrochat.apk)
 - iOS (`.ipa`): [retrochat.ipa](https://github.com/EmreOuzouns/RetroChat/releases/latest/download/retrochat.ipa)
 
